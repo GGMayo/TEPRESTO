@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIPADIGITAL Préstamos</title>
+
+    <!-- Favicon en línea para evitar 404 -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+
+    <!-- Tailwind CSS desde CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Polyfills para navegadores antiguos -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es2015,es2016,es2017,es2018,es2019,Promise,fetch,Object.fromEntries,Array.prototype.flatMap"></script>
+
+    <!-- React y ReactDOM desde CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+    <!-- Babel Standalone para transformar JSX en el navegador -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css?v=1.0.0">
+</head>
+<body class="bg-gray-100">
+    <div id="root">
+        <!-- Loader inicial -->
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="text-center">
+                <div class="loader ease-linear rounded-full border-8 border-t-8 border-gray-200 h-32 w-32"></div>
+                <p class="mt-4 text-gray-600">Cargando aplicación...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registro del preset de Babel para compatibilidad móvil -->
+    <script>
+        Babel.registerPreset('mobile-preset', {
+            presets: [
+                [Babel.availablePresets['env'], {
+                    targets: {
+                        ios: '12',
+                        android: '6',
+                        chrome: '60',
+                        safari: '12'
+                    },
+                    modules: false,
+                    loose: true
+                }],
+                [Babel.availablePresets['react']]
+            ]
+        });
+    </script>
+
+    <!-- Scripts de la aplicación con cache-busting -->
+    <script type="text/babel" data-presets="mobile-preset" src="js/utils.js?v=1.0.0"></script>
+    <script type="text/babel" data-presets="mobile-preset" src="js/api.js?v=1.0.0"></script>
+    <script type="text/babel" data-presets="mobile-preset" src="js/icons.js?v=1.0.0"></script>
+    <script type="text/babel" data-presets="mobile-preset" src="js/components.js?v=1.0.0"></script>
+    <script type="text/babel" data-presets="mobile-preset" src="js/app.js?v=1.0.0"></script>
+
+</body>
+</html>
